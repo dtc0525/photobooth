@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Car: Photostrip Studio</title>
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+  <header class="top-bar">
+    <a href="layout.html" class="back">← Change Layout</a>
+    <h2>Editor</h2>
+  </header>
+
+  <main class="editor">
+
+    <section class="image-tray" id="imageTray">
+        <p class="tray-label">Uploaded Photos</p>
+    </section>
+
+    <section class="strip-preview" id="strip"></section>
+
+    <section class="controls">
+      <label class="upload-btn">
+        Upload Images
+        <input type="file" id="upload" multiple accept="image/*" hidden>
+      </label>
+        <button id="filterBtn">Vintage Filter</button>
+        <button id="resetBtn">Reset</button>
+        <button class="export-btn" id="exportBtn">Export</button>
+    </section>
+  </main>
+
+    <footer>
+        <p>&copy; 2026. The Car: Photobooth Studio Editor. All rights reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js/editor.js"></script>
+
+</body>
+</html>
