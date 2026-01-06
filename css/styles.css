@@ -160,6 +160,7 @@ footer {
   padding: 12px;
   display: grid;
   gap: 20px;
+  position: relative; 
 }
 
 /* PHOTO FRAMES */
@@ -242,4 +243,22 @@ footer {
   border: 1px solid #555;
   cursor: grab;
 }
+
+.strip-template {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;       
+    height: 100%;      
+    max-width: 160px;  
+    max-height: 280px; 
+    z-index: 1;        
+    display: none;     
+
+}
+
+.strip-template.active {
+    display: block; 
+}
+
 

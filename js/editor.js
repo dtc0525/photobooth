@@ -6,27 +6,7 @@ const tray = document.getElementById("imageTray");
 const resetBtn = document.getElementById("resetBtn");
 const exportBtn = document.getElementById("exportBtn");
 
-// Get layout from localStorage or default
-const layout = parseInt(localStorage.getItem("selectedLayout")) || 3;
-strip.innerHTML = "";
-
-// Create frames in photostrip
-for (let i = 0; i < layout; i++) {
-    const frame = document.createElement("div");
-    frame.className = "photo-frame";
-
-    // Allow drop
-    frame.addEventListener("dragover", e => e.preventDefault());
-    frame.addEventListener("drop", () => {
-        if (!draggedImg) return;
-        frame.innerHTML = "";
-        frame.appendChild(draggedImg.cloneNode(true));
-    });
-
-    strip.appendChild(frame);
-}
-
-// Dragging logic
+// Track dragged image
 let draggedImg = null;
 
 // Upload images
@@ -38,8 +18,8 @@ upload.addEventListener("change", () => {
         reader.onload = () => {
             const img = document.createElement("img");
             img.src = reader.result;
+            img.classList.add("tray-image");
             img.draggable = true;
-            img.className = "tray-image";
 
             img.addEventListener("dragstart", () => {
                 draggedImg = img;
@@ -51,24 +31,55 @@ upload.addEventListener("change", () => {
     });
 });
 
+// Add images to strip on click
+tray.addEventListener("click", e => {
+    if (e.target && e.target.tagName === "IMG") {
+        const newImg = e.target.cloneNode(true);
+        newImg.classList.remove("tray-image");
+        newImg.classList.add("user-image");
+
+        // Default position
+        newImg.style.position = "absolute";
+        newImg.style.top = "50px";
+        newImg.style.left = "50px";
+        newImg.style.width = "80px";
+        newImg.style.height = "80px";
+
+        // Make draggable
+        let offsetX, offsetY;
+        newImg.addEventListener("mousedown", e => {
+            offsetX = e.offsetX;
+            offsetY = e.offsetY;
+
+            const onMouseMove = (eMove) => {
+                newImg.style.top = (eMove.clientY - strip.getBoundingClientRect().top - offsetY) + "px";
+                newImg.style.left = (eMove.clientX - strip.getBoundingClientRect().left - offsetX) + "px";
+            };
+
+            document.addEventListener("mousemove", onMouseMove);
+
+            document.addEventListener("mouseup", () => {
+                document.removeEventListener("mousemove", onMouseMove);
+            }, { once: true });
+        });
+
+        strip.appendChild(newImg);
+    }
+});
+
 // Vintage filter toggle
 filterBtn.addEventListener("click", () => {
     strip.classList.toggle("vintage");
-    document.querySelectorAll(".photo-frame").forEach(frame => {
-        frame.classList.toggle("vintage");
-    });
 });
 
-// Reset photostrip
+// Reset strip
 resetBtn.addEventListener("click", () => {
-    // Clear all frames and tray
-    strip.querySelectorAll(".photo-frame").forEach(frame => frame.innerHTML = "");
+    document.querySelectorAll(".user-image").forEach(img => img.remove());
     tray.innerHTML = `<p class="tray-label">Uploaded Photos</p>`;
 });
 
 // Export photostrip
 exportBtn.addEventListener("click", () => {
-    // Temporarily add class for filters if needed
     html2canvas(strip).then(canvas => {
         const link = document.createElement('a');
         link.download = 'photostrip.png';
@@ -76,3 +87,23 @@ exportBtn.addEventListener("click", () => {
         link.click();
     }).catch(err => console.error(err));
 });
+
+const templates = document.querySelectorAll(".strip-template");
+
+// Example: let user choose template (you can replace this with buttons or a select)
+function selectTemplate(index) {
+    templates.forEach((tpl, i) => {
+        tpl.classList.toggle("active", i === index);
+    });
+
+    // Remove existing user images when switching templates
+    document.querySelectorAll(".user-image").forEach(img => img.remove());
+}
+
+// Example usage: choose first template
+selectTemplate(0);
+
+// Later you can add UI buttons for the user to switch templates:
+document.getElementById("templateBtn1").addEventListener("click", () => selectTemplate(0));
+document.getElementById("templateBtn2").addEventListener("click", () => selectTemplate(1));
+document.getElementById("templateBtn3").addEventListener("click", () => selectTemplate(2));

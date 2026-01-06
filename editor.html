@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Car: Photostrip Studio</title>
-    <link rel="stylesheet" href="css/styles.css">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Car: Photostrip Studio</title>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="top-bar">
@@ -14,30 +13,37 @@
   </header>
 
   <main class="editor">
-
+    <!-- Image Tray -->
     <section class="image-tray" id="imageTray">
         <p class="tray-label">Uploaded Photos</p>
     </section>
 
-    <section class="strip-preview" id="strip"></section>
+    <!-- Photostrip -->
+    <section class="strip-preview" id="strip">
+        <!-- Add your PNG template here -->
+        <img src="templates/thecar.png" alt="Photostrip Template 1" class="strip-template active">
+        <img src="templates/bodypaint.png" alt="Photostrip Template 2" class="strip-template">
+        <img src="templates/mirrorball.png" alt="Photostrip Template 3" class="strip-template">
+    </section>
 
+    <!-- Controls -->
     <section class="controls">
       <label class="upload-btn">
         Upload Images
         <input type="file" id="upload" multiple accept="image/*" hidden>
       </label>
-        <button id="filterBtn">Vintage Filter</button>
-        <button id="resetBtn">Reset</button>
-        <button class="export-btn" id="exportBtn">Export</button>
+      <button id="filterBtn">Vintage Filter</button>
+      <button id="resetBtn">Reset</button>
+      <button class="export-btn" id="exportBtn">Export</button>
     </section>
   </main>
 
-    <footer>
-        <p>&copy; 2026. The Car: Photobooth Studio Editor. All rights reserved.</p>
-    </footer>
+  <footer>
+    <p>&copy; 2026. The Car: Photobooth Studio Editor. All rights reserved.</p>
+  </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="js/editor.js"></script>
-
+  <!-- JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="js/editor.js"></script>
 </body>
 </html>
