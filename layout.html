@@ -7,7 +7,24 @@
     <link rel="stylesheet" href="css/styles.css">
 
 </head>
-<body>
+<style>
+
+    body {
+        background-image: url("images/layoutbg.jpg"); 
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+    }
+
+    body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: -1000;
+    }
+</style>
 
 <body>
   <header class="top-bar">
@@ -30,6 +47,10 @@
       <p>4 Photo Strip</p>
     </div>
   </section>
+
+    <p class="bg-credit">
+        Background image from © Arctic Monkeys – <em>Body Paint</em> Music Video.
+    </p>
 
     <footer>
         <p>&copy; 2026. The Car: Photobooth Studio Editor. All rights reserved.</p>

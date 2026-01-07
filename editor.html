@@ -7,9 +7,37 @@
     <link rel="stylesheet" href="css/styles.css">
 
 </head>
+
+<style>
+body {
+    position: relative;
+    background: none; /* cancel shared background */
+}
+
+/* Background image */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("images/editorbg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 1);
+    z-index: -1;
+}
+</style>
+
 <body>
   <header class="top-bar">
-    <a href="layout.html" class="back">← Change Layout</a>
+    <a href="layout.html" class="back">Change Layout</a>
     <h2>Editor</h2>
   </header>
 
@@ -31,6 +59,10 @@
         <button class="export-btn" id="exportBtn">Export</button>
     </section>
   </main>
+
+    <p class="editor-bg-credit">
+        Background image from © Arctic Monkeys – <em>I Ain't Quite Where I Think I am</em> Official Video.
+    </p>
 
     <footer>
         <p>&copy; 2026. The Car: Photobooth Studio Editor. All rights reserved.</p>

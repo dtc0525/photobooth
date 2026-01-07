@@ -7,13 +7,36 @@
     <link rel="stylesheet" href="css/styles.css">
 
 </head>
+
+<style>
+    body {
+        background-image: url("images/herobg.jpg"); 
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+    }
+
+    body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 0;
+    }
+</style>
+
 <body>
 
-    <header class="hero">
-    <h1>Vintage Photostrip Studio</h1>
-    <p>Create your own retro-inspired photo strips.</p>
+    <header class="hero hero-bg">
+    <h1>The Car: Photobooth Strip Studio</h1>
+    <p>Create and design your own <em>The Car</em> inspired photobooth strips.</p>
     <a href="layout.html" class="start-btn">Start</a>
     </header>
+
+    <p class="bg-credit">
+        Background image from © Arctic Monkeys – <em>There'd Better Be A Mirrorball</em> Music Video.
+    </p>
 
     <footer>
         <p>&copy; 2026. The Car: Photobooth Studio Editor. All rights reserved.</p>
